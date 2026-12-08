@@ -1,146 +1,142 @@
-import React, { useState, useEffect } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/pagination";
-
-// Swiper modules
-import { Autoplay, EffectFade, Pagination } from "swiper/modules";
-
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  FaArrowRight,
+  FaBolt,
+  FaCheckCircle,
+  FaSearch,
+  FaShieldAlt,
+  FaTruck,
+} from "react-icons/fa";
+import { ALL_MODELS } from "../../data/catalog";
 import "./Hero.css";
 
-// Placeholder imports for banners
-import banner1 from "../../assets/brands/banner1.png";
-import banner2 from "../../assets/brands/banner2.png";
+export default function Hero() {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
 
-/**
- * Sub-component for the conversion-focused Call-to-Action.
- */
-const SellGadgetCTA = () => {
-  const handleSubmit = (e) => {
+  const suggestions = query.trim()
+    ? ALL_MODELS.filter((m) =>
+        m.model.toLowerCase().includes(query.trim().toLowerCase())
+      ).slice(0, 4)
+    : [];
+
+  const handleSearch = (e) => {
     e.preventDefault();
-    console.log("Searching for model...");
+    if (!query.trim()) {
+      navigate("/sell");
+      return;
+    }
+    const exact = ALL_MODELS.find((m) =>
+      m.model.toLowerCase().includes(query.trim().toLowerCase())
+    );
+    if (exact) {
+      navigate(`/sell/${exact.categoryId}?q=${encodeURIComponent(exact.model)}`);
+    } else {
+      navigate(`/sell?q=${encodeURIComponent(query.trim())}`);
+    }
   };
 
   return (
-    <div className="cta-search-box">
-      <form onSubmit={handleSubmit} aria-label="Device Search Form">
-        <input
-          type="text"
-          placeholder="Enter Brand or Model (e.g., iPhone 13, Sony A7)"
-          required
-          aria-label="Model name input"
-        />
-        <button type="submit" className="cta-button">
-          Get Instant Cash Offer
-        </button>
-      </form>
-      
-      {/* Trust & Conversion Boosters - Kept here for immediate proximity to form */}
-      <div className="trust-badges">
-        <span>✅ Free Doorstep Pickup</span>
-        <span>✅ Highest Resale Value</span>
-      </div>
-    </div>
-  );
-};
+    <section className="cdb-hero">
+      <div className="container cdb-hero-grid">
+        {/* Left: High-Conversion Copy + Search Valuation Bar */}
+        <div className="cdb-hero-copy fade-up">
+          <div className="cdb-live-pill">
+            <span className="cdb-pulse" />
+            <span>#1 Used Camera &amp; Gadget Buyers in Chennai</span>
+          </div>
 
-/**
- * New sub-component for displaying key value propositions.
- */
-const HeroFeatures = () => (
-    <div className="hero-features-bar">
-        <div className="feature-item">
-            <span className="feature-icon">💸</span>
-            <p>Instant Payment</p>
-        </div>
-        <div className="feature-item">
-            <span className="feature-icon">🛡️</span>
-            <p>100% Data Security</p>
-        </div>
-        <div className="feature-item">
-            <span className="feature-icon">🚪</span>
-            <p>Free Doorstep Pickup</p>
-        </div>
-        <div className="feature-item">
-            <span className="feature-icon">✅</span>
-            <p>Guaranteed Best Price</p>
-        </div>
-    </div>
-);
+          <h1>
+            Sell Your Used <span className="gradient-amber">DSLR, Lenses</span>{" "}
+            &amp; Gadgets for Instant Cash.
+          </h1>
 
-
-export default function Hero() {
-  const [h1Visible, setH1Visible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setH1Visible(true);
-    }, 300); 
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const banners = React.useMemo(() => [banner1, banner2], []);
-
-  return (
-    <>
-      <section className="hero-section" aria-label="Main Hero Section with Offer">
-        
-        {/* Swiper Banner (Visual Background) */}
-        <Swiper
-          modules={[Autoplay, EffectFade, Pagination]}
-          effect="fade"
-          loop={true}
-          autoplay={{ delay: 5000, disableOnInteraction: false }}
-          pagination={{ clickable: true }}
-          className="hero-swiper"
-        >
-          {banners.map((banner, index) => (
-            <SwiperSlide key={index}>
-              <div
-                className="hero-bg"
-                style={{ backgroundImage: `url(${banner})` }}
-                aria-label={`Promotional banner ${index + 1}`}
-                role="img"
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        {/* Hero Content Overlay (Conversion Focus Layer) */}
-        <div className="hero-content-overlay-cta"> 
-          <p className="sub-headline">
-            #1 Platform to Sell Old Mobiles, Cameras, and Laptops. Safe, Secure, Fast.
+          <p className="cdb-hero-sub">
+            Get transparent AI-assisted valuations for Canon, Sony, Nikon,
+            Sigma, MacBooks &amp; iPhones. Free doorstep inspection across
+            Chennai with instant UPI / IMPS payout.
           </p>
-          
-          <SellGadgetCTA />
+
+          <form onSubmit={handleSearch} className="cdb-search-bar">
+            <FaSearch className="cdb-search-icon" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search model (e.g., Sony A7 III, Canon 80D, MacBook M2)"
+              aria-label="Search device model"
+            />
+            <button type="submit" className="btn-amber">
+              Get Cash Offer <FaArrowRight />
+            </button>
+          </form>
+
+          {suggestions.length > 0 && (
+            <div className="cdb-suggestions">
+              {suggestions.map((item) => (
+                <button
+                  key={item.model}
+                  type="button"
+                  onClick={() =>
+                    navigate(
+                      `/sell/${item.categoryId}?q=${encodeURIComponent(
+                        item.model
+                      )}`
+                    )
+                  }
+                >
+                  <span>{item.model}</span>
+                  <strong>Up to ₹{item.basePrice.toLocaleString("en-IN")}</strong>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="cdb-trust-row">
+            <span><FaBolt /> Instant IMPS / GPay</span>
+            <span><FaTruck /> Free Chennai Pickup</span>
+            <span><FaShieldAlt /> Certified Data Wipe</span>
+          </div>
         </div>
-      </section>
 
-      {/* NEW SECTION: H1 TITLE with Animation */}
-      <div className={`h1-below-hero ${h1Visible ? 'is-visible' : ''}`}>
-        <h1 className="main-headline-below"> 
-          Sell Used Gadgets & Get Instant Cash At Your Doorstep
-        </h1>
+        {/* Right: Modern Floating Pro-Gear Bento Showcase */}
+        <div className="cdb-hero-visual fade-up">
+          <div className="cdb-gear-card">
+            <div className="cdb-gear-top">
+              <span className="cdb-chip-emerald">
+                <FaCheckCircle /> 48-Hr Price Lock
+              </span>
+              <span className="cdb-chip-muted">98% Seller Rating</span>
+            </div>
+
+            <div className="cdb-gear-stage">
+              <img src="dslr.png" alt="DSLR Camera" className="cdb-gear-main" />
+              <img src="lens.png" alt="Camera Lens" className="cdb-gear-float f1" />
+              <img src="laptop.png" alt="Laptop" className="cdb-gear-float f2" />
+            </div>
+
+            <div className="cdb-gear-metrics">
+              <div>
+                <strong>15 Mins</strong>
+                <span>Doorstep Check</span>
+              </div>
+              <div>
+                <strong>₹0 Fee</strong>
+                <span>Free Pickup</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Instant Payout</span>
+              </div>
+            </div>
+
+            <Link to="/sell/dslr" className="cdb-gear-cta">
+              Calculate Your Camera Value →
+            </Link>
+          </div>
+        </div>
       </div>
-      
-      {/* NEW FEATURE BAR */}
-      <HeroFeatures />
-
-      {/* SEO Content Section */}
-      <section className="hero-seo-content">
-        <h2>Sell Old Gadgets at Best Price in India - How it Works</h2>
-        <p>
-          Get instant cash for your used gadgets including DSLR cameras, lenses, action cameras, 
-          laptops, and mobile phones. Our streamlined process involves an expert inspection 
-          at your doorstep, guaranteeing the highest resale value with secure and transparent payment.
-        </p>
-        <p>
-          We eliminate the hassle of bargaining and hidden charges, offering the easiest way 
-          to sell second-hand electronics without bargaining or hidden charges.
-        </p>
-      </section>
-    </>
+    </section>
   );
 }

@@ -1,234 +1,268 @@
-/* --- Hero.css --- */
-
-/* 1. HERO SECTION (Main Container) */
-.hero-section {
-    position: relative; /* Context for absolute positioning of overlay */
-    width: 100%;
-    /* Define a fixed height for monitor view, or use a responsive height like 65vh */
-    height: 70vh; 
-    min-height: 450px; /* Minimum height for small screens */
-    overflow: hidden;
+.cdb-hero {
+  position: relative;
+  padding: 54px 0 64px;
 }
 
-/* 2. SWIPER & BACKGROUND (Ensuring Full Cover) */
-.hero-swiper {
-    width: 100%;
-    height: 100%;
+.cdb-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  align-items: center;
+  gap: 44px;
 }
 
-.hero-bg {
-    width: 100%;
-    height: 100%;
-    background-position: center;
-    background-size: cover; /* ESSENTIAL: Ensures the image covers the entire container */
-    background-repeat: no-repeat;
-    /* Optional: Add a dark overlay for contrast against the text */
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
+.cdb-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
-.hero-bg::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4); /* Dark overlay for better text readability */
-    z-index: 2;
+.cdb-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
 }
 
-
-/* 3. CONTENT OVERLAY (CTA Focus) */
-.hero-content-overlay-cta {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 10; /* Bring above the overlay */
-    text-align: center;
-    max-width: 600px;
-    width: 90%;
+.cdb-hero-copy h1 {
+  margin-top: 20px;
+  font-size: clamp(34px, 4.8vw, 54px);
+  line-height: 1.08;
 }
 
-.sub-headline {
-    color: white;
-    font-size: 1.4rem;
-    font-weight: 500;
-    margin-bottom: 20px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+.cdb-hero-sub {
+  margin-top: 16px;
+  font-size: 15.5px;
+  color: var(--muted);
+  max-width: 560px;
 }
 
-/* 4. CTA Search Box (The Form) */
-.cta-search-box {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 25px 30px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    margin-bottom: 20px;
+.cdb-search-bar {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
 }
 
-.cta-search-box form {
-    display: flex;
-    gap: 10px;
+.cdb-search-icon {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
-.cta-search-box input {
-    flex-grow: 1;
-    padding: 15px 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.3s;
+.cdb-search-bar input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 6px;
 }
 
-.cta-search-box input:focus {
-    border-color: #007bff;
+.cdb-suggestions {
+  margin-top: 8px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
 }
 
-.cta-button {
-    background-color: #ff4500; /* Vibrant Orange/Red for CTA */
-    color: white;
-    padding: 15px 25px;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.1s;
-    white-space: nowrap; /* Prevents button text from wrapping */
+.cdb-suggestions button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-.cta-button:hover {
-    background-color: #e63e00;
+.cdb-suggestions button:last-child {
+  border-bottom: none;
 }
 
-/* Trust Badges below the form */
-.trust-badges {
-    margin-top: 15px;
-    font-size: 0.9rem;
-    color: #444;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
+.cdb-suggestions button:hover {
+  background: rgba(245, 158, 11, 0.12);
 }
 
-/* 5. H1 Headline (Below Hero) */
-.h1-below-hero {
-    background-color: #f0f8ff; /* Lightest blue background */
-    padding: 10px 20px;
-    text-align: center;
-    overflow: hidden;
-    opacity: 0;
-    transition: opacity 0.5s ease-in, transform 0.5s ease-in;
-    transform: translateY(10px);
+.cdb-suggestions strong {
+  color: var(--accent);
 }
 
-.h1-below-hero.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+.cdb-trust-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
-.main-headline-below {
-    font-size: 1.8rem;
-    color: #001f3f;
-    margin: 0;
-    font-weight: 700;
+.cdb-trust-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* 6. FEATURE BAR (Below H1) */
-.hero-features-bar {
-    background-color: #007bff; /* Primary Brand Color */
-    color: white;
-    padding: 20px 0;
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.cdb-trust-row svg {
+  color: var(--emerald);
 }
 
-.feature-item {
-    text-align: center;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+/* Right Visual Card */
+.cdb-gear-card {
+  border-radius: 28px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.28);
 }
 
-.feature-icon {
-    font-size: 1.5rem;
-    line-height: 1;
+.cdb-gear-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
 }
 
-.feature-item p {
-    margin: 0;
-    font-weight: 500;
-    font-size: 1.1rem;
+.cdb-chip-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
 }
 
-/* 7. SEO Content Section */
-.hero-seo-content {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 20px;
-    line-height: 1.6;
-    color: #555;
+.cdb-chip-muted {
+  color: var(--muted);
 }
 
-.hero-seo-content h2 {
-    text-align: center;
-    color: #001f3f;
-    margin-bottom: 20px;
-    font-size: 1.6rem;
+.cdb-gear-stage {
+  position: relative;
+  height: 230px;
+  margin: 18px 0;
+  border-radius: 22px;
+  background: radial-gradient(
+    circle at center,
+    rgba(14, 165, 233, 0.16),
+    rgba(255, 255, 255, 0.35) 72%
+  );
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
 }
 
-/* --- Media Queries for Responsiveness --- */
+.cdb-gear-main {
+  height: 168px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45));
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
 
-/* Tablet (Up to 900px) */
+.cdb-gear-float {
+  position: absolute;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.35));
+}
+
+.cdb-gear-float.f1 {
+  left: 16px;
+  bottom: 14px;
+  animation: floatSlow 5.2s ease-in-out infinite reverse;
+}
+
+.cdb-gear-float.f2 {
+  right: 16px;
+  top: 14px;
+  animation: floatSlow 5.8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.cdb-gear-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.cdb-gear-metrics div {
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.cdb-gear-metrics strong {
+  display: block;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.cdb-gear-metrics span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cdb-gear-cta {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cdb-gear-cta:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
 @media (max-width: 900px) {
-    .hero-section {
-        height: 60vh;
-    }
-    .cta-search-box form {
-        flex-direction: column;
-    }
-    .cta-button {
-        width: 100%;
-    }
-    .hero-features-bar {
-        gap: 20px 30px;
-        padding: 15px 10px;
-    }
-}
-
-/* Mobile (Up to 600px) */
-@media (max-width: 600px) {
-    .hero-section {
-        height: 50vh;
-        min-height: 350px;
-    }
-    .sub-headline {
-        font-size: 1.1rem;
-    }
-    .cta-search-box {
-        padding: 20px 15px;
-    }
-    .cta-search-box input, .cta-button {
-        padding: 12px 15px;
-        font-size: 0.95rem;
-    }
-    .main-headline-below {
-        font-size: 1.2rem;
-    }
-    .hero-features-bar {
-        padding: 10px 0;
-    }
-    .feature-item {
-        flex-basis: 40%; /* Two items per row */
-        justify-content: center;
-    }
+  .cdb-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .cdb-search-bar {
+    flex-direction: column;
+    border-radius: 22px;
+    padding: 10px;
+  }
+  .cdb-search-icon {
+    display: none;
+  }
+  .cdb-search-bar input,
+  .cdb-search-bar .btn-amber {
+    width: 100%;
+  }
 }

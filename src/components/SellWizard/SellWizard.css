@@ -1,0 +1,758 @@
+/* ============================================================================
+   SNOW GLASS 8-STEP GUIDED SELL FLOW
+   ============================================================================ */
+.sf-wrap {
+  padding: 28px 20px 84px;
+}
+
+/* Top Progress Stepper */
+.sf-progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.sf-prog-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.sf-prog-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.sf-prog-item.active {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+}
+
+.sf-prog-item.active .sf-prog-dot {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.sf-prog-item.done {
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--emerald);
+}
+
+.sf-prog-item.done .sf-prog-dot {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+}
+
+/* Main Frosted Snow Glass Card */
+.sf-card {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 40px 36px;
+  border-radius: 30px;
+  background: var(--surface);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-glass);
+}
+
+.sf-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.sf-head h1 {
+  margin-top: 6px;
+  font-size: clamp(26px, 3.8vw, 38px);
+  letter-spacing: -0.02em;
+}
+
+.sf-head p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.sf-for-line strong {
+  color: var(--text);
+}
+
+.sf-top-back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sf-foot-back {
+  margin-top: 28px;
+}
+
+.sf-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.sf-back-link:hover {
+  text-decoration: underline;
+}
+
+.sf-skip-pill {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sf-skip-pill:hover {
+  background: rgba(14, 165, 233, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Grids */
+.sf-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.sf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.sf-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Interactive Snow Glass Tiles (Device, Brand, Model, Lens) */
+.sf-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(15, 42, 78, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+html[data-theme="dark"] .sf-tile {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.sf-tile:hover,
+.sf-tile.selected {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: rgba(14, 165, 233, 0.1);
+  box-shadow: 0 18px 36px rgba(14, 165, 233, 0.16);
+}
+
+.sf-tile strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.sf-circle-halo {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(186, 230, 253, 0.52),
+    rgba(241, 245, 249, 0.8) 72%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  transition: transform 0.25s ease;
+}
+
+html[data-theme="dark"] .sf-circle-halo {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(56, 189, 248, 0.2),
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  border-color: rgba(186, 230, 253, 0.16);
+}
+
+.sf-tile:hover .sf-circle-halo {
+  transform: scale(1.05);
+}
+
+.sf-circle-halo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sf-brand-halo {
+  padding: 16px;
+}
+
+.sf-brand-halo img {
+  border-radius: 10px;
+}
+
+.sf-model-tile {
+  padding: 18px 14px;
+  gap: 10px;
+}
+
+.sf-model-img-box {
+  width: 100%;
+  height: 92px;
+  border-radius: 14px;
+  background: rgba(241, 245, 249, 0.7);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+html[data-theme="dark"] .sf-model-img-box {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sf-model-img-box img {
+  max-height: 70px;
+  max-width: 85%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(15, 42, 78, 0.16));
+}
+
+.sf-model-up {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Search & Custom Model Bar */
+.sf-search-row {
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.sf-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent);
+}
+
+.sf-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.sf-custom-bar {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.sf-custom-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+/* Condition Cards */
+.sf-cond-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 10px 26px rgba(15, 42, 78, 0.06);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.22s ease;
+}
+
+html[data-theme="dark"] .sf-cond-card {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sf-cond-card:hover,
+.sf-cond-card.selected {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: rgba(14, 165, 233, 0.1);
+  box-shadow: 0 18px 36px rgba(14, 165, 233, 0.16);
+}
+
+.sf-cond-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.sf-cond-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.sf-cond-icon.tier-excellent {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+}
+
+.sf-cond-icon.tier-good {
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--accent);
+}
+
+.sf-cond-icon.tier-average {
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+}
+
+.sf-cond-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.sf-cond-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sf-select-btn {
+  margin-top: 18px;
+  padding: 9px 24px;
+  font-size: 13px;
+}
+
+.sf-next-row {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sf-next-btn {
+  min-width: 190px;
+}
+
+.sf-next-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Issues Cards */
+.sf-issue-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+html[data-theme="dark"] .sf-issue-card {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sf-issue-card:hover,
+.sf-issue-card.selected {
+  border-color: var(--accent);
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.sf-issue-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+.sf-issue-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sf-issue-card strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.sf-issue-card span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sf-issue-check {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sf-issue-card.selected .sf-issue-check {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Step 8: Phone Capture Card */
+.sf-phone-stage {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sf-phone-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 460px;
+  padding: 34px 28px 28px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 50px rgba(15, 42, 78, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+html[data-theme="dark"] .sf-phone-card {
+  background: rgba(13, 27, 46, 0.88);
+}
+
+.sf-phone-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0ea5e9, #2563eb, #38bdf8);
+}
+
+.sf-phone-card h1 {
+  font-size: 26px;
+}
+
+.sf-phone-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sf-phone-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.sf-phone-input:focus {
+  border-color: var(--accent);
+}
+
+.sf-phone-opt-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sf-continue-btn {
+  width: 100%;
+  margin-top: 4px;
+  padding: 14px;
+}
+
+.sf-continue-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sf-phone-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Step 9: Automated Quote Result */
+.sf-quote-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.sf-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf-auto-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf-quote-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.12),
+    rgba(56, 189, 248, 0.05)
+  );
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  margin-bottom: 22px;
+}
+
+.sf-quote-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  flex-shrink: 0;
+}
+
+.sf-quote-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sf-quote-hero h1 {
+  margin-top: 4px;
+  font-size: clamp(28px, 4vw, 40px);
+  color: var(--text);
+}
+
+.sf-quote-hero p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sf-quote-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sf-quote-meta-grid > div {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.sf-quote-meta-grid span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sf-quote-meta-grid strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sf-quote-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.sf-quote-perks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sf-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sf-wa-dispatch {
+  flex: 1 1 280px;
+}
+
+@media (max-width: 900px) {
+  .sf-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sf-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .sf-card {
+    padding: 26px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sf-grid-2,
+  .sf-quote-meta-grid,
+  .sf-phone-opt-row {
+    grid-template-columns: 1fr;
+  }
+  .sf-quote-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .sf-custom-bar {
+    flex-direction: column;
+  }
+}

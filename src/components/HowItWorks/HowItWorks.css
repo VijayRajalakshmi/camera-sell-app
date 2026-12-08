@@ -1,163 +1,83 @@
-/* --- CSS Variables for consistency --- */
-:root {
-    --primary-color: #007bff; /* Blue */
-    --accent-color: #ffc107;  /* Gold/Yellow */
-    --bg-neutral: #f8f9fa;    /* Light gray background */
-    --card-bg: #ffffff;
-    --shadow-light: 0 6px 20px rgba(0, 0, 0, 0.08);
-    --border-radius-base: 10px;
+.cdb-steps-wrap {
+  padding: 68px 0;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
-/* --- SECTION STYLES --- */
-.how-it-works-section {
-    padding: 80px 20px;
-    background-color: var(--bg-neutral);
-    text-align: center;
+.cdb-steps-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 38px;
 }
 
-.section-title {
-    font-size: 2.5rem;
-    color: var(--primary-color);
-    margin-bottom: 50px;
-    font-weight: 700;
+.cdb-steps-head h2 {
+  margin-top: 6px;
+  font-size: clamp(26px, 3.6vw, 38px);
 }
 
-/* --- STEPS CONTAINER (The Flow Layout) --- */
-.steps-container {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* Aligns content from the top */
-    gap: 0; /* Remove gap, separators handle spacing */
-    max-width: 1280px;
-    margin: 0 auto;
+.cdb-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
-/* --- STEP BOX (Individual Card Styles) --- */
-.step-box {
-    background: var(--card-bg);
-    padding: 30px 20px;
-    border-radius: var(--border-radius-base);
-    box-shadow: var(--shadow-light);
-    flex: 1; /* Equal width distribution */
-    min-width: 200px;
-    transition: transform 0.3s ease-in-out;
-    text-align: center;
+.cdb-step-card {
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
-.step-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+.cdb-step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
 }
 
-.icon-wrapper {
-    background-color: var(--primary-color);
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto 15px auto;
-    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.5); /* Blue glow */
+.cdb-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
 }
 
-.step-icon {
-    color: var(--text-color-light); /* White/Light icon */
-    font-size: 1.8rem;
+.cdb-step-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
 }
 
-.step-number {
-    font-size: 0.85rem;
-    color: var(--accent-color);
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 5px;
+.cdb-step-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--border);
 }
 
-.step-box h3 {
-    font-size: 1.25rem;
-    color: var(--text-color-dark);
-    margin-bottom: 10px;
+.cdb-step-card h3 {
+  font-size: 17px;
 }
 
-.step-box p {
-    font-size: 0.95rem;
-    color: #6c757d;
+.cdb-step-card p {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-/* --- STEP SEPARATOR (The Unique Timeline/Flow Bit) --- */
-.step-separator {
-    position: relative;
-    width: 60px; /* Width of the arrow space */
-    height: 100px; /* Arbitrary height to center the arrow */
-    margin: 0 -10px; /* Slight overlap with cards */
-    display: flex;
-    align-items: center;
+@media (max-width: 960px) {
+  .cdb-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.step-separator::after {
-    content: '';
-    width: 0;
-    height: 0;
-    /* Creates a right-facing triangle (arrow) */
-    border-top: 15px solid transparent;
-    border-bottom: 15px solid transparent;
-    border-left: 15px solid var(--primary-color);
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0.7;
-}
-
-/* -------------------------------------------
- * MEDIA QUERIES (Mobile to Stacked Layout)
- * ------------------------------------------- */
-
-@media (max-width: 1024px) {
-    /* Stack the elements vertically on smaller screens */
-    .steps-container {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .step-box {
-        width: 100%;
-        max-width: 400px;
-        margin-bottom: 20px;
-        text-align: left;
-    }
-    
-    .icon-wrapper {
-        margin: 0 20px 0 0;
-        float: left; /* Aligns icon left on stacked view */
-    }
-    
-    .step-separator {
-        width: 0; /* No horizontal space needed */
-        height: 40px; /* Vertical space between steps */
-        margin: 0;
-        position: relative;
-    }
-    
-    .step-separator::after {
-        /* Change arrow direction to down-facing vertical line */
-        content: '';
-        width: 3px;
-        height: 100%; /* Line length */
-        border: none;
-        background-color: var(--primary-color);
-        border-radius: 5px;
-        left: 50%;
-        top: 0;
-        transform: translateX(-50%);
-    }
-}
-
-@media (max-width: 768px) {
-    .section-title {
-        font-size: 2rem;
-    }
-    .testimonials-section {
-        padding: 40px 10px;
-    }
+@media (max-width: 560px) {
+  .cdb-steps-grid {
+    grid-template-columns: 1fr;
+  }
 }

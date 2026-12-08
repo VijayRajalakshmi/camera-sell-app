@@ -1,0 +1,9 @@
+.cdb-app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cdb-main {
+  flex: 1;
+}

@@ -1,88 +1,90 @@
-import React from 'react';
-import './AboutUs.css'; // Don't forget to import the styles
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  FaCameraRetro,
+  FaCheckCircle,
+  FaLeaf,
+  FaRobot,
+  FaShieldAlt,
+} from "react-icons/fa";
+import "./AboutUs.css";
 
-const AboutUs = () => {
+export default function AboutUs() {
   return (
-    <div className="about-us-container">
-      <header className="about-header">
-        <h1>Sell Your Gadgets, Securely. That's Our Promise.</h1>
+    <section className="cdb-about container fade-up">
+      <div className="cdb-about-hero">
+        <span className="eyebrow">About Chennai DSLR Buyers</span>
+        <h1>Sell Your Gear Securely. Zero Bargaining. Instant Cash.</h1>
         <p>
-          We are India's most trusted platform for converting your used electronics—from DSLRs to Laptops—into instant cash. Built on **transparency, technology, and zero hassle.**
+          We are Chennai&apos;s trusted specialist platform for converting used
+          DSLR &amp; Mirrorless cameras, lenses, action cams, laptops, and
+          smartphones into instant cash — built on{" "}
+          <strong>transparency, camera expertise, and 100% data security</strong>.
         </p>
-      </header>
+      </div>
 
-      <hr />
-
-      {/* Section 1: The Core Problem & Our Solution */}
-      <section className="about-section mission-section">
-        <h2>The Zero-Friction Selling Experience 🤝</h2>
-        <p className="section-content">
-          Tired of endless negotiation, low-ball offers, and meeting strangers? We understand. Our mission is simple: provide a professional, seamless, and secure channel for you to unlock the true value of your device without the risk. We manage the logistics, the diagnostics, and the security, so you just get paid.
-        </p>
-        
-        <div className="mission-points">
-          <h3>Why Choose Us?</h3>
-          <ul>
-            <li>**Highest Value Guarantee:** Our data-driven process ensures market-best pricing.</li>
-            <li>**Certified Data Wiping:** Your privacy is non-negotiable.</li>
-            <li>**Instant On-the-Spot Payment:** No waiting games or transfer delays.</li>
-          </ul>
+      <div className="cdb-about-grid">
+        <div className="cdb-about-card">
+          <div className="cdb-about-icon"><FaRobot /></div>
+          <h3>Precision AI-Assisted Pricing</h3>
+          <p>
+            Our valuation model tracks real-time resale demand and depreciation
+            curves so you receive an honest, data-backed price — not lowball
+            guesswork.
+          </p>
         </div>
-      </section>
 
-      <hr />
-
-      {/* Section 2: Technology - The Science of Valuation */}
-      <section className="about-section tech-section">
-        <h2>The Science Behind Your Quote 🤖</h2>
-        <p className="section-content">
-          We use proprietary valuation algorithms to assess your devices, ensuring accuracy and consistency that manual appraisals can't match.
-        </p>
-        <div className="tech-features-grid">
-          <div className="tech-card">
-            <h4>Precision AI Pricing</h4>
-            <p>Our **Machine Learning** model analyzes current auction prices, local demand, and depreciation curves to give you a quote derived from millions of market data points, not guesswork.</p>
-          </div>
-          <div className="tech-card">
-            <h4>Transparent Deductions</h4>
-            <p>Every small scratch, faulty battery cycle, or missing accessory leads to a **clear, itemized deduction**. The price you see is the price you get, conditional on your honest assessment.</p>
-          </div>
-          <div className="tech-card">
-            <h4>Dedicated Camera Expertise</h4>
-            <p>For cameras and lenses, our system specifically factors in **shutter count, sensor condition, and optical clarity**—metrics general electronics buyers often overlook—to give your gear its fair market value.</p>
-          </div>
+        <div className="cdb-about-card">
+          <div className="cdb-about-icon"><FaCameraRetro /></div>
+          <h3>Dedicated Camera &amp; Lens Expertise</h3>
+          <p>
+            Unlike generic electronics buyers, our technicians inspect{" "}
+            <strong>shutter count, sensor cleanliness, and optical clarity</strong>{" "}
+            so high-end lenses and bodies receive their true market value.
+          </p>
         </div>
-      </section>
 
-      <hr />
-
-      {/* Section 3: Security and Impact */}
-      <section className="about-section impact-section">
-        <h2>Security, Sustainability, and Our Impact ✨</h2>
-        <p className="section-content">
-          Every device sold to us is an investment in safety and sustainability. We prioritize the planet and your data above all else.
-        </p>
-        <div className="value-metrics-grid">
-            <div className="metric-box">
-                <span className="metric-value">Data Security</span>
-                <p className="metric-label">Guaranteed, certified data wipe process.</p>
-            </div>
-            <div className="metric-box">
-                <span className="metric-value">Trust Score</span>
-                <p className="metric-label">98% Customer Satisfaction Rating.</p>
-            </div>
-            <div className="metric-box">
-                <span className="metric-value">Green Future</span>
-                <p className="metric-label">Leading the transition to a circular economy.</p>
-            </div>
-            <div className="metric-box">
-                <span className="metric-value">48 Hours</span>
-                <p className="metric-label">Quote Lock Guarantee window.</p>
-            </div>
+        <div className="cdb-about-card">
+          <div className="cdb-about-icon"><FaShieldAlt /></div>
+          <h3>Certified Data Wiping</h3>
+          <p>
+            Every laptop and smartphone undergoes a verified factory reset &amp;
+            certified data wipe right in front of you at pickup.
+          </p>
         </div>
-      </section>
-    </div>
+      </div>
+
+      <div className="cdb-metrics-band">
+        <div>
+          <strong>98%</strong>
+          <span>Seller Satisfaction</span>
+        </div>
+        <div>
+          <strong>48 Hrs</strong>
+          <span>Quote Lock Window</span>
+        </div>
+        <div>
+          <strong>15 Mins</strong>
+          <span>Doorstep Inspection</span>
+        </div>
+        <div>
+          <strong><FaLeaf style={{ color: "#10b981" }} /> Circular</strong>
+          <span>Eco-Friendly Reuse</span>
+        </div>
+      </div>
+
+      <div className="cdb-about-cta">
+        <div>
+          <h2>Ready to know what your gear is worth?</h2>
+          <p>
+            <FaCheckCircle style={{ color: "#10b981", marginRight: 6 }} />
+            Free doorstep pickup across Chennai with instant UPI / IMPS payout.
+          </p>
+        </div>
+        <Link to="/sell" className="btn-amber">
+          Calculate Instant Offer →
+        </Link>
+      </div>
+    </section>
   );
-};
-
-export default AboutUs;
+}

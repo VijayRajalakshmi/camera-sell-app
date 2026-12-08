@@ -1,115 +1,120 @@
-import React, { useState } from 'react';
-import './FAQPage.css'; // Don't forget to import the styles previously provided
+import React, { useState } from "react";
+import { FaChevronDown, FaSearch } from "react-icons/fa";
+import "./FAQPage.css";
 
-// 1. Data focused on Laptops, Mobile Phones, and Camera Gear
-const faqData = [
+const FAQ_DATA = [
   {
     id: 1,
-    category: "General Selling Process & Payment 💰",
+    category: "Selling Process & Instant Payment",
     questions: [
       {
         q: "How fast will I receive payment?",
-        a: "Payment is **instant** upon successful verification of the device's condition by our technician during the scheduled pickup. We offer payment via **IMPS/NEFT (Bank Transfer)** or **UPI (GPay/PhonePe)**.",
+        a: "Payment is instant right after our technician verifies the device at your doorstep. Choose IMPS/NEFT Bank Transfer, UPI (GPay / PhonePe), or cash.",
       },
       {
-        q: "Do I need to pay for device pickup?",
-        a: "No. Pickup is **completely free** at your specified address. Our service includes a free, insured pickup process.",
+        q: "Do I need to pay anything for doorstep pickup?",
+        a: "No. Doorstep inspection and pickup across Chennai are 100% free with zero hidden deductions.",
       },
       {
-        q: "What documentation is required to sell?",
-        a: "You must provide a valid **Government ID** (Aadhaar, Voter ID, Passport) and sign a standard **Indemnity Form** confirming the device is legally yours and not stolen.",
+        q: "What documents are required to sell my gadget?",
+        a: "Just a valid Government ID (Aadhaar, Driving License, or Passport) and a quick digital indemnity confirmation verifying ownership.",
       },
     ],
   },
   {
     id: 2,
-    category: "Mobile Phones & Laptops (Data & Condition) 💻📱",
+    category: "Cameras, Lenses & Shutter Count",
     questions: [
       {
-        q: "Do I need to erase my personal data before selling?",
-        a: "Yes, you **must** perform a factory reset and ensure all accounts (iCloud, Google, Windows Find My Device) are logged out and removed. For safety, we perform a **certified data wipe** upon receiving the device, but the pre-wipe is mandatory.",
+        q: "How is a DSLR or Mirrorless camera valued?",
+        a: "Cameras are primarily valued by shutter count (lower clicks earn higher payouts), sensor cleanliness, physical body condition, and autofocus performance.",
       },
       {
-        q: "Can I sell a laptop or phone with a locked BIOS/FRP/iCloud lock?",
-        a: "No. We can only purchase devices that are fully unlocked and free of all digital locks. Failure to remove these locks will result in the **cancellation of the sale** or a severe price deduction if removal is possible.",
+        q: "What factors affect the price of a camera lens?",
+        a: "We inspect front and rear glass elements for scratches, dust, haze, or fungus, plus smooth zoom/focus rings and accurate autofocus.",
       },
       {
-        q: "What is considered a 'functional issue' for a laptop?",
-        a: "Functional issues include problems with the display (dead pixels, lines), ports (USB, HDMI), keyboard/trackpad failure, or battery life below 50% of the original capacity. Each issue will result in a specific, transparent deduction.",
+        q: "Do I need the original box and invoice?",
+        a: "Not mandatory — you can still sell without them. Having the original box, purchase invoice, or active warranty adds an extra bonus to your offer.",
       },
     ],
   },
   {
     id: 3,
-    category: "Cameras, Lenses & Accessories 📸",
+    category: "Laptops & Smartphones (Data Security)",
     questions: [
       {
-        q: "How should I assess the condition of my DSLR/Mirrorless camera?",
-        a: "The camera is primarily valued by its **shutter count** (lower is better), physical condition (scratches/dents), and sensor cleanliness. Be accurate about dust spots or scratches on the screen.",
+        q: "How is my personal data protected?",
+        a: "Please sign out of iCloud / Google / Find My Device before pickup. Our technician performs a complete factory reset and certified data wipe in front of you.",
       },
       {
-        q: "What factors affect the price of a camera lens?",
-        a: "Lens valuation depends heavily on the **glass condition** (scratches, haze, fungus), **autofocus functionality**, and the condition of the **mount and zoom/focus rings**. Missing caps or hoods also result in small deductions.",
-      },
-      {
-        q: "Do I need the original box and bill?",
-        a: "While not mandatory for selling, providing the **original box and purchase invoice** significantly helps verify authenticity and can slightly increase the final resale value.",
+        q: "Can I sell a phone or laptop with an iCloud or BIOS lock?",
+        a: "No — we only purchase fully unlocked devices that belong legally to the seller and have all activation/BIOS locks removed.",
       },
     ],
   },
 ];
 
-const FAQPage = () => {
-  // State to track the ID of the currently open question (single-open accordion)
-  const [openItemId, setOpenItemId] = useState(null);
+export default function FAQPage() {
+  const [openId, setOpenId] = useState("1-0");
+  const [search, setSearch] = useState("");
 
-  const toggleItem = (itemId) => {
-    // If the clicked item is already open, close it (set to null). Otherwise, open the clicked item.
-    setOpenItemId(openItemId === itemId ? null : itemId);
-  };
+  const qLower = search.trim().toLowerCase();
 
   return (
-    <div className="faq-page-container">
-      <div className="header-section">
-        <h1>Your Selling Questions, Answered.</h1>
-        <p>Get instant clarity on pricing, payment, and product-specific requirements for your devices.</p>
+    <section className="cdb-faq container fade-up">
+      <div className="cdb-faq-head">
+        <span className="eyebrow">Transparent Answers</span>
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything you need to know about instant quotes, shutter count, data wiping, and doorstep pickup.</p>
+
+        <div className="cdb-faq-search">
+          <FaSearch />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search a question (e.g., shutter, payment, box, data)..."
+          />
+        </div>
       </div>
 
-      <div className="faq-list">
-        {faqData.map((category) => (
-          <div key={category.id} className="faq-category-section">
-            <h2 className="category-title">{category.category}</h2>
-            
-            {category.questions.map((item, index) => {
-              const uniqueId = `${category.id}-${index}`;
-              const isOpen = openItemId === uniqueId;
+      <div className="cdb-faq-groups">
+        {FAQ_DATA.map((group) => {
+          const matches = group.questions.filter(
+            (item) =>
+              !qLower ||
+              item.q.toLowerCase().includes(qLower) ||
+              item.a.toLowerCase().includes(qLower)
+          );
+          if (matches.length === 0) return null;
 
-              return (
-                <div key={uniqueId} className="faq-item">
-                  {/* Button with integrated toggle logic */}
-                  <button 
-                    className={`faq-question ${isOpen ? 'open' : ''}`} 
-                    onClick={() => toggleItem(uniqueId)}
-                    aria-expanded={isOpen}
-                  >
-                    <span>{item.q}</span>
-                    <span className="toggle-icon">{isOpen ? '−' : '+'}</span> 
-                  </button>
-                  
-                  {/* Conditional rendering of the answer */}
-                  {isOpen && (
-                    <div className="faq-answer">
-                      <p dangerouslySetInnerHTML={{ __html: item.a }} />
+          return (
+            <div key={group.id} className="cdb-faq-group">
+              <h2>{group.category}</h2>
+              <div className="cdb-faq-list">
+                {matches.map((item, idx) => {
+                  const id = `${group.id}-${idx}`;
+                  const isOpen = openId === id;
+                  return (
+                    <div key={id} className={`cdb-faq-item ${isOpen ? "open" : ""}`}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenId(isOpen ? null : id)}
+                        className="cdb-faq-q"
+                      >
+                        <span>{item.q}</span>
+                        <FaChevronDown className="cdb-faq-arrow" />
+                      </button>
+                      {isOpen && <div className="cdb-faq-a">{item.a}</div>}
                     </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        ))}
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
-};
-
-export default FAQPage;
+}
