@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaBolt, FaSearch } from "react-icons/fa";
 import { ALL_MODELS, CATEGORIES } from "../../data/catalog";
+import { BRAND_LOGOS } from "../../data/sellFlowData";
 import "./PopularModels.css";
 
 export default function PopularModels() {
@@ -112,7 +113,17 @@ export default function PopularModels() {
               className="cdb-model-card"
             >
               <div className="cdb-model-top">
-                <span className="cdb-brand-chip">{item.brand}</span>
+                <span className="cdb-brand-chip">
+                  {BRAND_LOGOS[item.brand] && (
+                    <img
+                      src={BRAND_LOGOS[item.brand]}
+                      alt=""
+                      aria-hidden="true"
+                      className="cdb-brand-mini-logo"
+                    />
+                  )}
+                  {item.brand}
+                </span>
                 {item.badge && (
                   <span className="cdb-demand-chip">{item.badge}</span>
                 )}

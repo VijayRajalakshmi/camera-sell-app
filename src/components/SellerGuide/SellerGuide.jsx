@@ -42,6 +42,27 @@ const CHECKLIST = [
   "Carry any valid Govt. ID (Aadhaar / Driving License) for our instant digital purchase receipt.",
 ];
 
+const GRADE_TIERS = [
+  {
+    grade: "Grade A · Like New",
+    payout: "Up to 100% Quote",
+    desc: "Flawless body, zero scratches, clean sensor/optics, low shutter count, box & bill.",
+    tone: "emerald",
+  },
+  {
+    grade: "Grade B · Good Condition",
+    payout: "~85% Quote",
+    desc: "Light normal usage marks, 100% functional AF & buttons, original charger & battery.",
+    tone: "sky",
+  },
+  {
+    grade: "Grade C · Well Used",
+    payout: "~68% Quote",
+    desc: "Visible cosmetic wear or higher shutter count, still powers on and shoots reliably.",
+    tone: "amber",
+  },
+];
+
 const CHENNAI_AREAS = [
   "Anna Nagar",
   "T. Nagar",
@@ -81,6 +102,19 @@ export default function SellerGuide() {
             <div className="cdb-guide-icon">{f.icon}</div>
             <h3>{f.title}</h3>
             <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Transparent Grade A / B / C Strip */}
+      <div className="cdb-grade-strip">
+        {GRADE_TIERS.map((g) => (
+          <div key={g.grade} className={`cdb-grade-card tone-${g.tone}`}>
+            <div className="cdb-grade-top">
+              <strong>{g.grade}</strong>
+              <span>{g.payout}</span>
+            </div>
+            <p>{g.desc}</p>
           </div>
         ))}
       </div>
